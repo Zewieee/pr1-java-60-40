@@ -101,10 +101,10 @@ export const EssayPracticeView: React.FC<EssayPracticeViewProps> = ({
     <div>
       <div className="page-head">
         <div>
-          <div className="page-eyebrow">PHẦN II · 40% TỔNG ĐIỂM (4.0 / 10 Đ)</div>
-          <h1 className="page-title">Luyện Tự luận, Bảng vết &amp; Viết Code (24 bài)</h1>
+          <div className="page-eyebrow">PART II · 40% EXAM WEIGHT (ALL 54 TUTORIALS + 8 TRACE / DEBUG / THEORY)</div>
+          <h1 className="page-title">Luyện Tự luận, Bảng vết &amp; Full 12 Tutorial ({ESSAYS.length} bài)</h1>
           <p className="page-desc">
-            Gồm đủ 4 dạng bài thi viết từ 12 Lecture &amp; Tutorial: viết phương thức/class, kẻ bảng vết (Trace Table), tìm &amp; sửa lỗi và câu hỏi ngắn. Tự gõ bài giải trước (hỗ trợ phím <span className="font-mono">Tab</span>), sau đó đối chiếu đáp án và tick thang điểm chi tiết.
+            Toàn bộ <strong>54 bài tập trong 12 file Tutorial của thầy</strong> cộng thêm <strong>8 bài Bảng vết (Trace), Sửa lỗi &amp; Lý thuyết từ Lecture</strong>. Tự gõ lời giải tiếng Anh/Java rồi đối chiếu đáp án và tick thang điểm 40%.
           </p>
         </div>
       </div>
@@ -121,7 +121,7 @@ export const EssayPracticeView: React.FC<EssayPracticeViewProps> = ({
             setShowSolution(false);
           }}
         >
-          Tất cả (24)
+          Tất cả ({ESSAYS.length})
         </button>
         {CHAPTERS.map((ch) => (
           <button
@@ -165,6 +165,36 @@ export const EssayPracticeView: React.FC<EssayPracticeViewProps> = ({
           </button>
         ))}
       </div>
+
+      {/* Quick problem selector within current filter */}
+      {filtered.length > 1 && (
+        <div className="filter-bar" style={{ marginTop: -6 }}>
+          {filtered.map((item, idx) => {
+            const scored = !!progress.essayScores[item.id];
+            const active = idx === safeCursor;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={`chip ${active ? 'active' : ''}`}
+                style={
+                  !active && scored
+                    ? { borderColor: 'var(--ok)', color: 'var(--ok)' }
+                    : undefined
+                }
+                onClick={() => {
+                  setCursor(idx);
+                  setShowHint(false);
+                  setShowSolution(false);
+                }}
+              >
+                {idx + 1}. {item.title.replace(/^\[Tut \d+\]\s*/, '').slice(0, 26)}
+                {item.title.replace(/^\[Tut \d+\]\s*/, '').length > 26 ? '…' : ''}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {!current ? (
         <div className="card" style={{ textAlign: 'center', padding: 40 }}>
