@@ -340,7 +340,7 @@ export const McqPracticeView: React.FC<McqPracticeViewProps> = ({
             >
               <ChevronLeft size={16} /> Câu trước
             </button>
-            <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', justifyContent: 'center' }}>
+            <div className="mcq-quick-pager" style={{ display: 'flex', gap: 5, flexWrap: 'wrap', justifyContent: 'center' }}>
               {filteredQuestions.slice(Math.max(0, safeCursor - 4), safeCursor + 5).map((q) => {
                 const idx = filteredQuestions.findIndex((x) => x.id === q.id);
                 const p = sessionPicks[q.id];

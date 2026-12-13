@@ -176,7 +176,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({ progress, onTogg
             </div>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 18, gap: 10 }}>
+          <div className="flashcard-actions" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 18, gap: 10 }}>
             <button
               type="button"
               className="btn"

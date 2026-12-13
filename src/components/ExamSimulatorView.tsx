@@ -713,7 +713,7 @@ export const ExamSimulatorView: React.FC<ExamSimulatorViewProps> = ({
           Đối chiếu bài viết của bạn với lời giải chuẩn và tick các tiêu chí đạt được — điểm Tự luận và Tổng điểm / 10 ở trên sẽ tự động cập nhật ngay lập tức. Sau khi chấm xong hãy bấm <strong>"Lưu kết quả vào Lịch sử"</strong>.
         </p>
 
-        <div style={{ display: 'grid', gap: 20 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 20 }}>
           {essays.map((e, i) => {
             const checks = rubricChecks[e.id] || [];
             const ratio =
@@ -801,7 +801,7 @@ export const ExamSimulatorView: React.FC<ExamSimulatorViewProps> = ({
         <h2 style={{ fontSize: 23, marginBottom: 14 }}>
           Bước 2: Xem lại Phần I — Trắc nghiệm ({mcqCorrectCount}/{mcqs.length} đúng)
         </h2>
-        <div style={{ display: 'grid', gap: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 14 }}>
           {mcqs.map((q, idx) => {
             const pick = mcqAnswers[q.id];
             const ok = pick === q.correctIndex;

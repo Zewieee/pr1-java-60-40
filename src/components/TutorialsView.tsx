@@ -151,7 +151,7 @@ export const TutorialsView: React.FC<TutorialsViewProps> = ({
           </div>
 
           {/* Tutorial Cards */}
-          <div style={{ display: 'grid', gap: 14 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 14 }}>
             {filteredTutorials.map((t) => {
               const isOpen = !!openIds[t.id];
               const isDone = doneSet.has(t.id);

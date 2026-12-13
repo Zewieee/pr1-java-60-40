@@ -201,8 +201,8 @@ export const App: React.FC = () => {
             {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
           <div style={{ minWidth: 0 }}>
-            <div className="font-mono" style={{ fontSize: 10, color: 'var(--accent)', fontWeight: 700 }}>
-              PR1 · 60% TN ({mcqMasteryPct}%) / 40% TL ({essayMasteryPct}%)
+            <div className="font-mono" style={{ fontSize: 10, color: 'var(--accent)', fontWeight: 700, whiteSpace: 'nowrap' }}>
+              TN {mcqMasteryPct}% · TL {essayMasteryPct}%
             </div>
             <div style={{ fontWeight: 700, fontSize: 14.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               Java 12 Chương

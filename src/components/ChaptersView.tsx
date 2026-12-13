@@ -214,7 +214,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = ({
               <AlertTriangle size={18} color="var(--bad)" />
               <h3 style={{ fontSize: 21 }}>Radar Bẫy Đề Thi — Chương {chapter.id}</h3>
             </div>
-            <div style={{ display: 'grid', gap: 12 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 12 }}>
               {chapter.traps.map((trap, ti) => (
                 <div key={ti} className="trap-card">
                   <div style={{ fontWeight: 700, fontSize: 14.5, color: 'var(--ink)' }}>
