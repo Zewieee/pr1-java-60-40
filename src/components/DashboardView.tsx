@@ -11,7 +11,7 @@ import {
   RotateCcw,
   Timer
 } from 'lucide-react';
-import { CHAPTERS, ESSAYS, FLASHCARDS, MCQS } from '../data';
+import { CHAPTERS, ESSAYS, FLASHCARDS, MCQS, MCQS_PAST_EXAM, TUTORIALS } from '../data';
 import { StudyProgress, ViewTab } from '../types';
 import { formatTimer, getHanuGrade } from '../utils/storage';
 
@@ -19,6 +19,7 @@ interface DashboardViewProps {
   progress: StudyProgress;
   onNavigate: (tab: ViewTab, chapterId?: number) => void;
   onOpenWrongMcqs: () => void;
+  onOpenPastExam: () => void;
   onResetProgress: () => void;
 }
 
@@ -26,6 +27,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   progress,
   onNavigate,
   onOpenWrongMcqs,
+  onOpenPastExam,
   onResetProgress
 }) => {
   const totalMcqs = MCQS.length;
@@ -78,10 +80,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       <div className="hero-grid">
         <div className="hero-card">
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-              <span className="pill pill-amber">CHIẾN LƯỢC ÔN ĐÊM TRƯỚC NGÀY THI</span>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <span className="pill pill-amber">ĐỀ TIẾNG ANH · GIẢI THÍCH TIẾNG VIỆT + MẸO NHỚ</span>
               <span className="font-mono" style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
-                120 MCQ · 24 Tự luận · 60 Flashcard
+                {MCQS.length} MCQ · {ESSAYS.length} TL · {TUTORIALS.length} Tut · {FLASHCARDS.length} Thẻ
               </span>
             </div>
             <h2 style={{ fontSize: 23, marginTop: 12 }}>Lộ trình 4 bước ăn trọn 60% Trắc nghiệm &amp; 40% Tự luận</h2>
@@ -102,18 +104,24 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
 
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <button type="button" className="btn btn-primary" onClick={() => onNavigate('mcq')}>
-              <ClipboardCheck size={15} /> Luyện Trắc nghiệm (60%)
+            <button type="button" className="btn btn-primary" onClick={onOpenPastExam}>
+              <Flame size={15} /> ★ Luyện Đề thật HANU ({MCQS_PAST_EXAM.length} câu)
+            </button>
+            <button type="button" className="btn" onClick={() => onNavigate('tutorials')}>
+              <BookOpen size={15} /> Giải 12 Tutorial ({TUTORIALS.length}) &amp; Mẹo nhớ
+            </button>
+            <button type="button" className="btn" onClick={() => onNavigate('mcq')}>
+              <ClipboardCheck size={15} /> Trắc nghiệm EN (60%)
             </button>
             <button type="button" className="btn" onClick={() => onNavigate('essay')}>
-              <Code2 size={15} /> Luyện Tự luận &amp; Code (40%)
+              <Code2 size={15} /> Tự luận EN (40%)
             </button>
             <button type="button" className="btn" onClick={() => onNavigate('flashcards')}>
-              <Layers size={15} /> Flashcards nhanh
+              <Layers size={15} /> Flashcards
             </button>
             {progress.wrongMcqIds.length > 0 && (
               <button type="button" className="btn btn-bad" onClick={onOpenWrongMcqs}>
-                <AlertTriangle size={15} /> Ôn {progress.wrongMcqIds.length} câu đang sai
+                <AlertTriangle size={15} /> Ôn {progress.wrongMcqIds.length} câu sai
               </button>
             )}
           </div>

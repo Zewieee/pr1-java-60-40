@@ -3,6 +3,7 @@ import {
   BookOpen,
   ClipboardCheck,
   Code2,
+  FileCode2,
   Layers,
   LayoutDashboard,
   Menu,
@@ -11,7 +12,7 @@ import {
   Timer,
   X
 } from 'lucide-react';
-import { ESSAYS, FLASHCARDS, MCQS } from './data';
+import { ESSAYS, FLASHCARDS, MCQS, TUTORIALS } from './data';
 import { ExamAttemptRecord, StudyProgress, ViewTab } from './types';
 import { DEFAULT_PROGRESS, loadProgress, saveProgress } from './utils/storage';
 import { ChaptersView } from './components/ChaptersView';
@@ -20,6 +21,7 @@ import { EssayPracticeView } from './components/EssayPracticeView';
 import { ExamSimulatorView } from './components/ExamSimulatorView';
 import { FlashcardsView } from './components/FlashcardsView';
 import { McqPracticeView } from './components/McqPracticeView';
+import { TutorialsView } from './components/TutorialsView';
 
 export const App: React.FC = () => {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -27,7 +29,7 @@ export const App: React.FC = () => {
   });
   const [activeTab, setActiveTab] = useState<ViewTab>('dashboard');
   const [selectedChapterId, setSelectedChapterId] = useState<number>(1);
-  const [mcqInitialFilter, setMcqInitialFilter] = useState<number | 'all' | 'wrong'>('all');
+  const [mcqInitialFilter, setMcqInitialFilter] = useState<number | 'all' | 'wrong' | 'past'>('all');
   const [essayInitialFilter, setEssayInitialFilter] = useState<number | 'all'>('all');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -122,6 +124,16 @@ export const App: React.FC = () => {
     }));
   };
 
+  const handleToggleTutorialDone = (tutId: string) => {
+    setProgress((prev) => {
+      const cur = prev.doneTutorials || [];
+      return {
+        ...prev,
+        doneTutorials: cur.includes(tutId) ? cur.filter((id) => id !== tutId) : [...cur, tutId]
+      };
+    });
+  };
+
   const handleSaveExamAttempt = (record: ExamAttemptRecord) => {
     setProgress((prev) => ({
       ...prev,
@@ -141,6 +153,12 @@ export const App: React.FC = () => {
       label: '12 Chương & Bẫy thi',
       icon: <BookOpen size={17} />,
       badge: '12'
+    },
+    {
+      id: 'tutorials',
+      label: 'Giải 12 Tut & Mẹo nhớ',
+      icon: <FileCode2 size={17} />,
+      badge: `${(progress.doneTutorials || []).length}/${TUTORIALS.length}`
     },
     {
       id: 'mcq',
@@ -194,8 +212,17 @@ export const App: React.FC = () => {
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
           <button
             type="button"
+            className={`btn ${activeTab === 'tutorials' ? 'btn-primary' : ''}`}
+            style={{ padding: '7px 9px', fontSize: 12, minHeight: 38 }}
+            onClick={() => handleNavigate('tutorials')}
+          >
+            <FileCode2 size={15} />
+            <span>Tut</span>
+          </button>
+          <button
+            type="button"
             className={`btn ${activeTab === 'flashcards' ? 'btn-primary' : ''}`}
-            style={{ padding: '7px 10px', fontSize: 12, minHeight: 38 }}
+            style={{ padding: '7px 9px', fontSize: 12, minHeight: 38 }}
             onClick={() => handleNavigate('flashcards')}
           >
             <Layers size={15} />
@@ -299,6 +326,10 @@ export const App: React.FC = () => {
                 setMcqInitialFilter('wrong');
                 handleNavigate('mcq');
               }}
+              onOpenPastExam={() => {
+                setMcqInitialFilter('past');
+                handleNavigate('mcq');
+              }}
               onResetProgress={() => setProgress(DEFAULT_PROGRESS)}
             />
           )}
@@ -313,6 +344,13 @@ export const App: React.FC = () => {
               progress={progress}
               onToggleChapterDone={handleToggleChapterDone}
               onJumpPractice={(tab, chId) => handleNavigate(tab, chId)}
+            />
+          )}
+
+          {activeTab === 'tutorials' && (
+            <TutorialsView
+              progress={progress}
+              onToggleTutorialDone={handleToggleTutorialDone}
             />
           )}
 

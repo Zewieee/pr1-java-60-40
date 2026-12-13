@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pr1-exam-workbench-v2';
+const CACHE_NAME = 'pr1-exam-workbench-v3';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

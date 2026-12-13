@@ -9,6 +9,7 @@ export const DEFAULT_PROGRESS: StudyProgress = {
   essayDrafts: {},
   essayScores: {},
   knownFlashcards: [],
+  doneTutorials: [],
   examHistory: []
 };
 

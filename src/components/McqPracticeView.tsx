@@ -1,19 +1,21 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  Award,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Lightbulb,
   RotateCcw,
   Shuffle,
   XCircle
 } from 'lucide-react';
-import { CHAPTERS, MCQS } from '../data';
+import { CHAPTERS, MCQS, MCQS_PAST_EXAM } from '../data';
 import { Difficulty, McqQuestion, StudyProgress } from '../types';
 import { JavaCodeBlock } from './JavaCodeBlock';
 
 interface McqPracticeViewProps {
-  initialChapterFilter: number | 'all' | 'wrong';
+  initialChapterFilter: number | 'all' | 'wrong' | 'past';
   progress: StudyProgress;
   onRecordAnswer: (questionId: string, selectedIndex: number, isCorrect: boolean) => void;
 }
@@ -25,7 +27,7 @@ export const McqPracticeView: React.FC<McqPracticeViewProps> = ({
   progress,
   onRecordAnswer
 }) => {
-  const [chapterFilter, setChapterFilter] = useState<number | 'all' | 'wrong'>(initialChapterFilter);
+  const [chapterFilter, setChapterFilter] = useState<number | 'all' | 'wrong' | 'past'>(initialChapterFilter);
   const [diffFilter, setDiffFilter] = useState<Difficulty | 'all'>('all');
   const [shuffleSeed, setShuffleSeed] = useState(0);
   const [cursor, setCursor] = useState(0);
@@ -39,6 +41,7 @@ export const McqPracticeView: React.FC<McqPracticeViewProps> = ({
   const filteredQuestions: McqQuestion[] = useMemo(() => {
     let list = MCQS.filter((q) => {
       if (chapterFilter === 'wrong') return progress.wrongMcqIds.includes(q.id);
+      if (chapterFilter === 'past') return !!q.isPastExam;
       if (chapterFilter !== 'all' && q.chapter !== chapterFilter) return false;
       if (diffFilter !== 'all' && q.difficulty !== diffFilter) return false;
       return true;
@@ -97,10 +100,10 @@ export const McqPracticeView: React.FC<McqPracticeViewProps> = ({
     <div>
       <div className="page-head">
         <div>
-          <div className="page-eyebrow">PHẦN I · 60% TỔNG ĐIỂM (6.0 / 10 Đ)</div>
-          <h1 className="page-title">Ngân hàng 120 câu Trắc nghiệm (12 chương)</h1>
+          <div className="page-eyebrow">PART I · 60% EXAM WEIGHT (ENGLISH QUESTIONS + VI EXPLANATION)</div>
+          <h1 className="page-title">Ngân hàng {MCQS.length} câu Trắc nghiệm tiếng Anh (12 chương + Đề thật)</h1>
           <p className="page-desc">
-            Mỗi chương có 10 câu phủ lý thuyết, dự đoán output code và bẫy biên dịch trực tiếp từ slide. Phím tắt: <span className="font-mono">A/B/C/D</span> (hoặc <span className="font-mono">1-4</span>) để chọn, <span className="font-mono">← / →</span> để chuyển câu.
+            Câu hỏi và đáp án viết bằng <strong>tiếng Anh chuẩn đề thi HANU</strong>, kèm giải thích tiếng Việt và <strong>Mẹo nhớ nhanh</strong> ngay sau khi chọn. Phím tắt: <span className="font-mono">A–D</span> / <span className="font-mono">1–4</span> và <span className="font-mono">← / →</span>.
           </p>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -137,7 +140,18 @@ export const McqPracticeView: React.FC<McqPracticeViewProps> = ({
             setCursor(0);
           }}
         >
-          Tất cả (120)
+          Tất cả ({MCQS.length})
+        </button>
+        <button
+          type="button"
+          className={`chip ${chapterFilter === 'past' ? 'active' : ''}`}
+          style={chapterFilter !== 'past' ? { borderColor: 'var(--cyan)', color: 'var(--cyan)' } : undefined}
+          onClick={() => {
+            setChapterFilter('past');
+            setCursor(0);
+          }}
+        >
+          ★ Đề thật HANU ({MCQS_PAST_EXAM.length})
         </button>
         <button
           type="button"
@@ -225,6 +239,11 @@ export const McqPracticeView: React.FC<McqPracticeViewProps> = ({
               <span className="pill pill-amber">CÂU {safeCursor + 1} / {filteredQuestions.length}</span>
               <span className="pill">Chương {currentQ.chapter}</span>
               <span className="pill">{currentQ.source}</span>
+              {currentQ.isPastExam && (
+                <span className="pill pill-cyan">
+                  <Award size={11} /> PAST EXAM
+                </span>
+              )}
               {currentQ.difficulty === 'trap' && (
                 <span className="pill pill-bad">
                   <AlertTriangle size={11} /> BẪY ĐỀ THI
@@ -289,6 +308,25 @@ export const McqPracticeView: React.FC<McqPracticeViewProps> = ({
                   : `✗ Chưa đúng — Đáp án đúng là ${OPTION_LETTERS[currentQ.correctIndex]} (đã thêm vào Tủ câu sai)`}
               </div>
               <div style={{ fontSize: 14, color: 'var(--ink)' }}>{currentQ.explanation}</div>
+              {currentQ.memoryTip && (
+                <div
+                  style={{
+                    marginTop: 10,
+                    paddingTop: 9,
+                    borderTop: '1px dashed var(--border-strong)',
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: 7,
+                    fontSize: 13.5
+                  }}
+                >
+                  <Lightbulb size={15} color="var(--accent)" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span>
+                    <strong style={{ color: 'var(--accent)' }}>Mẹo nhớ: </strong>
+                    {currentQ.memoryTip}
+                  </span>
+                </div>
+              )}
             </div>
           )}
 

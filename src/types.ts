@@ -3,6 +3,7 @@ export type Difficulty = 'basic' | 'medium' | 'trap';
 export type ViewTab =
   | 'dashboard'
   | 'chapters'
+  | 'tutorials'
   | 'mcq'
   | 'essay'
   | 'exam'
@@ -53,11 +54,13 @@ export interface McqQuestion {
   chapter: number;
   difficulty: Difficulty;
   source: string;
+  isPastExam?: boolean;
   question: string;
   code?: string;
   options: [string, string, string, string];
   correctIndex: number;
   explanation: string;
+  memoryTip?: string;
 }
 
 export type EssayType = 'code' | 'trace' | 'theory' | 'debug';
@@ -82,6 +85,26 @@ export interface EssayQuestion {
   solutionNotes: string[];
   solutionTable?: TableBlock;
   rubric: RubricCriterion[];
+}
+
+export interface TutorialActivity {
+  id: string;
+  tutorial: number;
+  activity: string;
+  deliverable: string;
+  title: string;
+  promptEn: string;
+  memoryTipVi: string;
+  solutionCode: string;
+  explanationVi: string[];
+}
+
+export interface MemoryHack {
+  id: string;
+  category: string;
+  title: string;
+  rule: string;
+  example: string;
 }
 
 export interface Flashcard {
@@ -115,5 +138,6 @@ export interface StudyProgress {
   essayDrafts: Record<string, string>;
   essayScores: Record<string, { checkedIds: string[]; earned: number; max: number }>;
   knownFlashcards: string[];
+  doneTutorials?: string[];
   examHistory: ExamAttemptRecord[];
 }

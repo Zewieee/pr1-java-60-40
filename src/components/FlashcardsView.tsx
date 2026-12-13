@@ -9,7 +9,7 @@ interface FlashcardsViewProps {
 }
 
 export const FlashcardsView: React.FC<FlashcardsViewProps> = ({ progress, onToggleKnown }) => {
-  const [chapterFilter, setChapterFilter] = useState<number | 'all' | 'unlearned'>('all');
+  const [chapterFilter, setChapterFilter] = useState<number | 'all' | 'unlearned' | 'past'>('all');
   const [shuffleSeed, setShuffleSeed] = useState(0);
   const [cursor, setCursor] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -17,6 +17,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({ progress, onTogg
   const cards = useMemo(() => {
     let list = FLASHCARDS.filter((c) => {
       if (chapterFilter === 'unlearned') return !progress.knownFlashcards.includes(c.id);
+      if (chapterFilter === 'past') return c.tag === 'Past Exam';
       if (chapterFilter !== 'all' && c.chapter !== chapterFilter) return false;
       return true;
     });
@@ -58,8 +59,8 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({ progress, onTogg
     <div>
       <div className="page-head">
         <div>
-          <div className="page-eyebrow">GHI NHỚ SIÊU TỐC · 60 THẺ TRỌNG TÂM</div>
-          <h1 className="page-title">Flashcards &amp; Quét nhanh Bẫy đề thi</h1>
+          <div className="page-eyebrow">ENGLISH FRONT · VIETNAMESE MEMORY HACK BACK · {FLASHCARDS.length} CARDS</div>
+          <h1 className="page-title">Flashcards song ngữ &amp; Bẫy Đề thật HANU</h1>
           <p className="page-desc">
             Nhấn phím <span className="font-mono">Space</span> hoặc bấm vào thẻ để lật đáp án. Dùng <span className="font-mono">← / →</span> để chuyển thẻ, đánh dấu "Đã thuộc" để lọc riêng những thẻ còn hay quên.
           </p>
@@ -88,6 +89,18 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({ progress, onTogg
           }}
         >
           Tất cả ({FLASHCARDS.length})
+        </button>
+        <button
+          type="button"
+          className={`chip ${chapterFilter === 'past' ? 'active' : ''}`}
+          style={chapterFilter !== 'past' ? { borderColor: 'var(--cyan)', color: 'var(--cyan)' } : undefined}
+          onClick={() => {
+            setChapterFilter('past');
+            setCursor(0);
+            setFlipped(false);
+          }}
+        >
+          ★ Bẫy đề thật (15)
         </button>
         <button
           type="button"
